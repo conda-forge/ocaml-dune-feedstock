@@ -19,4 +19,4 @@ ocaml_compiler_version:
 target_platform:
 - win-64
 zstd:
-- '1.5'
+- '1.6'
