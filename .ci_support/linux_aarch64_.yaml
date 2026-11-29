@@ -21,4 +21,4 @@ ocaml_compiler_version:
 target_platform:
 - linux-aarch64
 zstd:
-- '1.5'
+- '1.6'
