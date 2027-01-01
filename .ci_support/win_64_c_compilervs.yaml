@@ -18,5 +18,8 @@ ocaml_compiler_version:
 - 5.5.2
 target_platform:
 - win-64
+zip_keys:
+- - c_compiler
+  - c_compiler_version
 zstd:
 - '1.6'
