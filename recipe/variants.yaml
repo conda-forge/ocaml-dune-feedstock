@@ -10,3 +10,13 @@ c_compiler_version:
   - if: s390x
     then:
       - "14"
+  - if: not unix and x86_64
+    then:
+      - "2022"
+      - "15"
+  - if: not unix and arm64
+    then:
+      - "0.17"
+zip_keys:
+  - - c_compiler
+    - c_compiler_version
