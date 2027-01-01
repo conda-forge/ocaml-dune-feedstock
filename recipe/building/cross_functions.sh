@@ -50,6 +50,11 @@ build_native_bootstrap() {
     ocamllex -q -o boot/pps.ml boot/pps.mll
     boot_modules="boot/pps.ml ${boot_modules}"
   fi
+  # dune >= 3.26 also loads this module from outside boot/. Compile it in place:
+  # a copy in boot/ would clash with the copy_files# rule in boot/dune.
+  if [ -f src/ocaml/compiler_gc.ml ]; then
+    boot_modules="src/ocaml/compiler_gc.ml ${boot_modules}"
+  fi
 
   if is_macos; then
     ocamlc -verbose -output-complete-exe -intf-suffix .dummy -g \
@@ -58,7 +63,7 @@ build_native_bootstrap() {
       -cclib "-L${BUILD_PREFIX}/lib/ocaml" \
       -cclib "-Wl,-rpath,${target_lib}" \
       -o ./_native_duneboot \
-      -I boot -I +unix unix.cma ${boot_modules}
+      -I boot -I src/ocaml -I +unix unix.cma ${boot_modules}
   else
     ocamlc -output-complete-exe -intf-suffix .dummy -g \
       -cclib "-L${target_lib}" \
@@ -66,7 +71,7 @@ build_native_bootstrap() {
       -cclib "-L${BUILD_PREFIX}/lib/ocaml" \
       -cclib "-Wl,-rpath,${target_lib}" \
       -o ./_native_duneboot \
-      -I boot -I +unix unix.cma ${boot_modules}
+      -I boot -I src/ocaml -I +unix unix.cma ${boot_modules}
   fi
 }
 
