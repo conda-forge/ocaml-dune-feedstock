@@ -33,6 +33,11 @@ def main():
     original_dir = os.getcwd()
     test_results = []  # List of (test_name, success) tuples
 
+    # dune >= 3.26 registers each build under <runtime dir>/dune/rpc-batch. The
+    # windows test env has no LocalAppData folder, so the default is relative to
+    # cwd and collides with the stanza file named 'dune'.
+    os.environ["XDG_RUNTIME_DIR"] = test_dir
+
     try:
         os.chdir(test_dir)
 
