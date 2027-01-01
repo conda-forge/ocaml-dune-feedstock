@@ -1,0 +1,17 @@
+# Windows toolchain lanes: vs and gcc on win-64, zig on win-arm64.
+# The zip pairs vs/2022 and gcc/15 so win-64 keeps 2 lanes, not 4.
+# conda_build_config.yaml rather than variants.yaml: zip_keys needs a [win]
+# selector, and variants.yaml rejects if: items there.
+c_compiler:
+  - vs                     # [win and x86_64]
+  - gcc                    # [win and x86_64]
+  - zig                    # [win and arm64]
+c_compiler_version:
+  - "2022"                 # [win and x86_64]
+  - "15"                   # [win and x86_64]
+  - "0.17"                 # [win and arm64]
+  - "14"                   # [s390x]
+zip_keys:
+  -                        # [win]
+    - c_compiler           # [win]
+    - c_compiler_version   # [win]
